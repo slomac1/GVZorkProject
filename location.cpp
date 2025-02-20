@@ -1,0 +1,90 @@
+#include "location.hpp"
+
+Location::Location(std::string name, std::string description){
+	this->setName(name);
+	this->setDescription(description);
+	this->visited = false;
+	this->location_items;
+	this->location_npc;
+	this->location_neighbors;
+}
+
+std::string Location::getName(){
+	return this->name;
+}
+
+void Location::setName(std::string name){
+	try{
+		if(name.length() == 0){
+			throw ("Location name cannot be blank.");
+		}
+	}
+	catch(char const* e){
+		std::cout << "Exception: " << e << std::endl;
+		return;
+	}
+
+	this->name = name;
+}
+
+std::string Location::getDescription(){
+	return this->description;
+}
+
+void Location::setDescription(std::string description){
+	try{
+		if(description.length() == 0){
+			throw ("Location description cannot be blank.");
+		}
+	}
+	catch(char const* e){
+		std::cout << "Exception: " << e << std::endl;
+		return;
+	}
+	this->description = description;
+}
+
+std::map<std::string, std::reference_wrapper<Location>> Location::get_locations(){
+	return this->location_neighbors;
+}
+
+void Location::add_location(std::string direction,Location& location){
+	try{
+		if(direction.length() == 0){
+			throw ("Neighbor direction cannot be blank.");
+		}
+		if(this->location_neighbors.count(direction) > 0){
+			throw ("Already a neighbor in that direction.");
+		}
+	}
+	catch(char const* e){
+		std::cout << "Exception: " << e << std::endl;
+		return;
+	}
+	this->location_neighbors.emplace(direction, location);
+}
+
+void Location::add_npc(NPC npc){
+	this->location_npc.push_back(npc);
+}
+
+std::vector<NPC> Location::get_npc(){
+	return this->location_npc;
+}
+
+void Location::add_item(Item item){
+	this->location_items.push_back(item);
+}
+
+std::vector<Item> Location::get_items(){
+	return this->location_items;
+}
+
+void Location::set_visited(){
+	this->visited = true;
+}
+
+bool Location::get_visited(){
+	return this->visited;
+}
+

@@ -14,96 +14,29 @@ class Item{
 		float weight;
 
 	public:
-		Item(std::string name, std::string description, int calories, float weight){
-			this->setName(name);
-			this->setDescription(description);
-			this->setCalories(calories);
-			this->setWeight(weight);
-		}
-		
-		std::string getName(){
-			return this->name;
+		Item(std::string name, std::string description, int calories, float weight);
+
+		friend std::ostream& operator<<(std::ostream& os, const Item& obj){
+			os << obj.name << " (" << obj.calories << " calories) - " \
+        		<< obj.weight << "lb - " << obj.description << std::endl;
+        		return os;
 		}
 
-		void setName(std::string name){
-			try{
-				if(name.length() == 0){
-					throw ("Item name cannot be blank.");
-				}
-			}
-			catch(char const* e){
-				std::cout << "Exception: " << e << std::endl;
-				return;
-			}
+		std::string getName();
 
-			this->name = name;
-		}
+		void setName(std::string name);
 
-		std::string getDescription(){
-			return this->description;
-		}
+		std::string getDescription();
 
-		void setDescription(std::string description){
-			try{
-                                if(description.length() == 0){
-                                        throw ("Item description cannot be blank.");
-                                }
-                        }
-                        catch(char const* e){
-                                std::cout << "Exception: " << e << std::endl;
-                                return;
-                        }
-			this->description = description;
-		}
+		void setDescription(std::string description);
 
-		int getCalories(){
-			return this->calories;
-		}
+		int getCalories();
 
-		void setCalories(int calories){
-			try{
-                                if(typeid(calories) != typeid(int)){
-                                        throw ("Calories must be a integer.");
-                                }
-                                if(calories < 0 || calories > 1000){
-                                        throw ("Calories must be at least 0, but no more than 1000.");
-                                }
-                        }
-                        catch(char const* e){
-                                std::cout << "Exception: " << e << std::endl;
-                                return;
-                        }
-			this->calories = calories;
-		}
+		void setCalories(int calories);
 
-		float getWeight(){
-			return this->weight;
-		}
+		float getWeight();
 
-		void setWeight(float weight){
-			try{
-				if(typeid(weight) != typeid(float)){
-                                        throw ("Weight must be a float.");
-                                }
-				if(weight < 0 || weight > 500){
-					throw ("Weight must be at least 0, but no more than 500.");
-				}
-			}
-			catch(char const* e){
-				std::cout << "Exception: " << e << std::endl;
-				return;
-			}
-
-			this->weight = weight;
-		}
-
-		void printDetails(){
-			std::cout << this->getName() << " (" << this->getCalories() << \
-			" calories) - "	<< this->getWeight() << "lb - " << this->getDescription() \
-			<< std::endl;
-}
-
-
+		void setWeight(float weight);
 };
 
 #endif
