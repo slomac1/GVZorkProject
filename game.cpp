@@ -2,7 +2,7 @@
 
 // Constructor. no parameters.
 Game::Game(){
-	this->user_commands;
+	this->user_commands = setup_commands();
 	create_world();
 	this->player_items;
 	this->player_weight = 0;
@@ -30,22 +30,31 @@ void Game::create_world(){
         //std::cout << observatory << std::endl;
 	this->current_location.push_back(library);
 	look({"asdf"});
+	std::cout << this->user_commands.size() << std::endl;
 
 }
 
-/*
-std::map<std::string, void(*)(std::vector<std::string>)> Game::setup_commands(){
+std::map < std::string, std::function<void(*)(std::vector<std::string>)>> Game::setup_commands(){
+	this->user_commands = {
+            {"help", [this](std::vector<std::string> args) { this->show_help(args); }},
+            {"talk", [this](std::vector<std::string> args) { this->talk(args); }},
+            {"speak", [this](std::vector<std::string> args) { this->talk(args); }}
+        };
+        return this->user_commands;
 
 }
 
 //Selects a random location from all the options and returns it
 Location Game::random_location(){
-
+	return this->current_location[0];
 }
-*/
+
 //Main core loop. First describes the game. while game in progress, it continues to loop. 
 void Game::play(){
-
+	std::string user_input;
+	std::string command;
+	std::vector<std::string> tokens;
+	std::vector<std::string> target;
 }
 
 //Prints out a list of the available commands and gives the time
@@ -98,6 +107,8 @@ void Game::quit(std::vector<std::string> target){
 
 int main(){
 	Game new_game;
+	auto commands = new_game.setup_commands();
+// Now you can use 'commands' as needed.
 	return 0;
 }
 

@@ -5,13 +5,15 @@
 #include <string>
 #include <vector>
 #include <map>
+#include <iostream>
+#include <sstream>
 #include "item.hpp"
 #include "npc.hpp"
 #include "location.hpp"
 
 class Game{
 	private:
-		std::map < std::string, std::string> user_commands;
+		std::map < std::string, std::function<void(*)(std::vector<std::string>)>> user_commands;
 		std::vector<Item> player_items;
 		int player_weight;
 		std::vector<Location> all_locations;
@@ -23,11 +25,11 @@ class Game{
 		Game();
 
 		void create_world();
-		/*
-		std::map<std::string, void(*)(std::vector<std::string>)> setup_commands();
+		
+		std::map < std::string, std::function<void(*)(std::vector<std::string>)>> setup_commands();
 
 		Location random_location();
-		*/
+		
 		void play();
 
 		void show_help();
