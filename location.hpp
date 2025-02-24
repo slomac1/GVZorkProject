@@ -22,7 +22,7 @@ class Location{
 	public:
 		Location(std::string name, std::string description);
 
-		friend std::ostream& operator<<(std::ostream& os, const Location& obj){
+		friend std::ostream& operator<<(std::ostream& os, Location& obj){
                         // Prints locations name and description
                         os << obj.name << " - " << obj.description \
                         << std::endl << std::endl;
@@ -54,11 +54,11 @@ class Location{
                         // If there are any neighbors, prints there direction and name
                         if(obj.location_neighbors.size() > 0){
                                 os << "You can go in the following Directions:" << std::endl;
-                                for(auto i : obj.location_neighbors){
-                                        os << "  - " << i.first << " - " << \
-                                        i.second.get().getName();
+                                for(auto& j : obj.location_neighbors){
+                                        os << "  - " << j.first << " - " << \
+                                        j.second.get().getName();
 
-                                        if(i.second.get().get_visited() == true){
+                                        if(j.second.get().get_visited() == true){
                                                 os << " (Visited)";
                                         }
                                         os << std::endl;
@@ -81,11 +81,13 @@ class Location{
 
 		void add_npc(NPC npc);
 
-		std::vector<NPC> get_npc();
+		std::vector<NPC>& get_npc();
 
 		void add_item(Item item);
 
-		std::vector<Item> get_items();
+		std::vector<Item>& get_items();
+
+		void remove_item(int index);
 
 		void set_visited();
 

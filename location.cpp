@@ -61,14 +61,14 @@ void Location::add_location(std::string direction,Location& location){
 		std::cout << "Exception: " << e << std::endl;
 		return;
 	}
-	this->location_neighbors.emplace(direction, location);
+	this->location_neighbors.emplace(direction, std::ref(location));
 }
 
 void Location::add_npc(NPC npc){
 	this->location_npc.push_back(npc);
 }
 
-std::vector<NPC> Location::get_npc(){
+std::vector<NPC>& Location::get_npc(){
 	return this->location_npc;
 }
 
@@ -76,8 +76,12 @@ void Location::add_item(Item item){
 	this->location_items.push_back(item);
 }
 
-std::vector<Item> Location::get_items(){
+std::vector<Item>& Location::get_items(){
 	return this->location_items;
+}
+
+void Location::remove_item(int index){
+	this->location_items.erase(this->location_items.begin() + index);
 }
 
 void Location::set_visited(){
