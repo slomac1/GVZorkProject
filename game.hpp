@@ -18,7 +18,7 @@ class Game{
 		std::vector<Item> player_items;
 		int player_weight;
 		std::vector<Location> all_locations;
-		std::vector<Location> current_location;
+		std::vector<Location*> current_location;
 		int elf_mana;
 		bool game_running;
 
@@ -29,7 +29,7 @@ class Game{
 
 		std::map < std::string, std::function<void(std::vector<std::string>)>>& setup_commands();
 		
-		Location random_location();
+		Location* random_location();
 		
 		void play();
 
