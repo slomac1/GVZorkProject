@@ -7,7 +7,7 @@ Game::Game(){
 	this->player_items;
 	this->player_weight = 0;
 	this->all_locations;
-	this->current_location[0] = random_location();
+	this->current_location.push_back(random_location());
 	this->elf_mana = 0;
 	this->game_running = true;
 }
@@ -52,7 +52,8 @@ std::map < std::string, std::function<void(std::vector<std::string>)>>& Game::se
 
 //Selects a random location from all the options and returns it
 Location* Game::random_location(){
-	return &this->all_locations[rand() % this->all_locations.size()];
+	Location* location = &this->all_locations[rand() % this->all_locations.size()];
+	return location;
 }
 
 //Main core loop. First describes the game. while game in progress, it continues to loop. 
