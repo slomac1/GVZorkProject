@@ -4,20 +4,24 @@
 #include <string>
 #include <iostream>
 #include <stdexcept>
+#include <vector>
+#include <functional>
 
 class Item{
 
 	private:
 		std::string name;
 		std::string description;
-		int calories;
+		int mana;
 		float weight;
+		std::vector<Item> item_contents;
+		bool breakable;
 
 	public:
-		Item(std::string name, std::string description, int calories, float weight);
+		Item(std::string name, std::string description, int mana, float weight, bool breakable);
 
 		friend std::ostream& operator<<(std::ostream& os, const Item& obj){
-			os << obj.name << " (" << obj.calories << " calories) - " \
+			os << obj.name << " (" << obj.mana << " mana) - " \
         		<< obj.weight << "lb - " << obj.description << std::endl;
         		return os;
 		}
@@ -30,13 +34,21 @@ class Item{
 
 		void setDescription(std::string description);
 
-		int getCalories();
+		int getMana();
 
-		void setCalories(int calories);
+		void setMana(int mana);
 
 		float getWeight();
 
 		void setWeight(float weight);
+
+		std::vector<Item> get_items();
+
+		void add_item(Item item);
+
+		bool get_breakable();
+		
+		void remove_item(int index);
 };
 
 #endif

@@ -44,7 +44,7 @@ void Location::setDescription(std::string description){
 	this->description = description;
 }
 
-std::map<std::string, std::reference_wrapper<Location>> Location::get_locations(){
+std::map<std::string, std::reference_wrapper<Location>>& Location::get_locations(){
 	return this->location_neighbors;
 }
 

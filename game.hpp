@@ -8,9 +8,16 @@
 #include <iostream>
 #include <sstream>
 #include <random>
+#include <ctime>
 #include "item.hpp"
 #include "npc.hpp"
 #include "location.hpp"
+
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define BLUE "\033[34m"
+#define RESET "\033[0m"
 
 class Game{
 	private:
@@ -21,6 +28,8 @@ class Game{
 		std::vector<Location*> current_location;
 		int elf_mana;
 		bool game_running;
+		bool bandit_alive;
+		int cave_actions;
 
 	public:
 		Game();
@@ -51,7 +60,10 @@ class Game{
 
 		void quit(std::vector<std::string> target);
 
-		//Two additional commands
-	
+		void open_chest(std::vector<std::string> target);
+
+		void break_item(std::vector<std::string> target);	
+
+		void read(std::vector<std::string> target);
 };
 #endif

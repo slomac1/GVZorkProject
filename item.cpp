@@ -1,10 +1,12 @@
 #include "item.hpp"
 
-Item::Item(std::string name, std::string description, int calories, float weight){
+Item::Item(std::string name, std::string description, int mana, float weight, bool breakable){
 	this->setName(name);
 	this->setDescription(description);
-	this->setCalories(calories);
+	this->setMana(mana);
 	this->setWeight(weight);
+	this->item_contents;
+	this->breakable = breakable;
 }
 
 std::string Item::getName(){
@@ -42,24 +44,24 @@ void Item::setDescription(std::string description){
 	this->description = description;
 }
 
-int Item::getCalories(){
-	return this->calories;
+int Item::getMana(){
+	return this->mana;
 }
 
-void Item::setCalories(int calories){
+void Item::setMana(int mana){
 	try{
-		if(typeid(calories) != typeid(int)){
-			throw ("Calories must be a integer.");
+		if(typeid(mana) != typeid(int)){
+			throw ("Mana must be a integer.");
 		}
-		if(calories < 0 || calories > 1000){
-			throw ("Calories must be at least 0, but no more than 1000.");
+		if(mana < 0 || mana > 1000){
+			throw ("Mana must be at least 0, but no more than 1000.");
 		}
 	}
 	catch(char const* e){
 		std::cout << "Exception: " << e << std::endl;
 		return;
 	}
-	this->calories = calories;
+	this->mana = mana;
 }
 
 float Item::getWeight(){
@@ -81,4 +83,20 @@ void Item::setWeight(float weight){
 	}
 
 	this->weight = weight;
+}
+
+std::vector<Item> Item::get_items(){
+	return this->item_contents;
+}
+
+void Item::add_item(Item item){
+	this->item_contents.push_back(item);
+}
+
+bool Item::get_breakable(){
+	return this->breakable;
+}
+
+void Item::remove_item(int index){
+	this->item_contents.erase(this->item_contents.begin() + index);
 }

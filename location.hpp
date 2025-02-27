@@ -31,25 +31,25 @@ class Location{
                         if(obj.location_npc.size() > 0){
                                 os << "You see the following NPCs:" << std::endl;
                                 for(int i = 0; i < obj.location_npc.size(); i++){
-                                        os << "  - " << obj.location_npc[i] << \
-                                        std::endl << std::endl;
+                                        os << "  - " << obj.location_npc[i];
                                 }
                         }
 			else{
-				os << "You are alone." << std::endl << std::endl;
+				os << "You are alone." << std::endl;
 			}
+			std::cout << std::endl;
 
                         // If there are any items in the room, prints there names
                         if(obj.location_items.size() > 0){
                                 os << "You see the following Items:" << std::endl;
                                 for(int i = 0; i < obj.location_items.size(); i++){
-                                        os << "  - " << obj.location_items[i] << \
-                                        std::endl << std::endl;
+                                        os << "  - " << obj.location_items[i];
                                 }
                         }
 			else{
-				os << "There are no items in this location." << std::endl << std::endl;
+				os << "There are no items in this location." << std::endl;
 			}
+			std::cout << std::endl;
 
                         // If there are any neighbors, prints there direction and name
                         if(obj.location_neighbors.size() > 0){
@@ -75,7 +75,7 @@ class Location{
 
                 void setDescription(std::string description);
 
-		std::map<std::string, std::reference_wrapper<Location>> get_locations();
+		std::map<std::string, std::reference_wrapper<Location>>& get_locations();
 
 		void add_location(std::string direction,Location& location);
 
