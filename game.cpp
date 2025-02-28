@@ -16,37 +16,84 @@ Game::Game(){
 
 //Calls and creates all the items, npcs and locations. Sets them to the locations and ties locations together. Going to be long...
 void Game::create_world(){
-	// Woods(story start, White Crystal)
+	//Each of these items will be getting used multiple times, so setting them up now.
+	Item small_mana ("Small_mana_potion", "A small bottle filled with swirling blue liquid.", 50, 1, false);
+	Item med_mana ("Medium_mana_potion", "A bottle filled with swirling blue liquid.", 100, 1, false);
+	Item lrg_mana ("Large_mana_potion", "A small bottle filled with swirling blue liquid.", 250, 1, false);
+        Item white_crystal("White_crystal", "A jagged white crystal, it is emananating a magical glow.", 0, 1, true);
+        Item green_crystal("Green_crystal", "A jagged green crystal, it is emananating a magical glow.", 0, 1, true);
+        Item blue_crystal("Blue_crystal", "A jagged blue crystal, it is emananating a magical glow.", 0, 1, true);
+        Item red_crystal("Red_crystal", "A jagged red crystal, it is emananating a magical glow.", 0, 1, true);
 	
+	// Woods(story start, White Crystal)
+	Location start("Grand Ravines Park", "Woods behind GV campus.");
+	NPC elf("Elf", "it's just an elf.");
+	start.add_npc(elf);	
+	this->all_locations.push_back(start);
 
 	// Outside City Walls(Brambling Woods(Green Crystal), Rivers Edge, Small Cave, Log Cabin)
-	
+	Location woods("Woods", "Dark place, tall thick trees that block out the sun.");
+	woods.add_item(small_mana);
+	woods.add_item(white_crystal);
+	this->all_locations.push_back(woods);
 
-	// Town Center(Tavern, Road, Alley, Basement(Red Crystal))
+	Location river("River bank", "The West bank of a river that seemingly cuts the thick forrest in half. It goes as far as the eye can see.");
+	Item jug("Water_jug", "A small jug, meant to carry water. Seems to be intact.", 0, 1, true);
+       	Item iron_key("Iron_key", "An old iron key, someone must've been trying to hide it.", 0, .5, false);
+	jug.add_item(iron_key);
+	river.add_item(jug);
+	this->all_locations.push_back(river);
+
+	Location cabin("Abandoned cabin", "What was once a nice coozy home is now tattered. Filled with rotten wood and rodents.");
+	Item old_chest("Chest", "A chest that has been sitting around as long as the house is, the fact it still requires a key is remarkable.", 0, 500, false);
+	old_chest.add_item(green_crystal);
+	old_chest.add_item(blue_crystal);
+	old_chest.add_item(red_crystal);
+	cabin.add_item(old_chest);
+	this->all_locations.push_back(cabin);
+
+	Location cave("Small_cave", "A small cave sitting to the north of the woods exit by the river. A faint glow comes from within.");
+	NPC bandit_leader("Sirref", "A very large orc, covered in armor and stolen goods from head to toe.");
+	bandit_leader.messageAdder("How did you find us?");
+	bandit_leader.messageAdder("This will be your only warning, leave now");
+	bandit_leader.messageAdder("Wow, you didn't leave. Either your brave or stupid. This time though, if you do not leave you will die");
+	bandit_leader.messageAdder("Suit yourself, get em' boys");
+	cave.add_npc(bandit_leader);
+	Item iron_chest("Chest", "A very large chest, probably holding the bandit's spoils from their latest pillaging.", 0, 500, false);
+	Item teleportation_book("Study_of_Teleportation", "A blue book, with what appears to be diamond accents. What would the bandits want with this?", 0, 500, false);
+	iron_chest.add_item(lrg_mana);
+	iron_chest.add_item(teleportation_book);
+	cave.add_item(iron_chest);
+	this->all_locations.push_back(cave);
 	
+	this->all_locations[1].add_location("East", this->all_locations[2]);
+	this->all_locations[2].add_location("West", this->all_locations[1]);
+	this->all_locations[2].add_location("South", this->all_locations[3]);
+	this->all_locations[2].add_location("North", this->all_locations[4]);
+	this->all_locations[3].add_location("North", this->all_locations[2]);
+	this->all_locations[4].add_location("South", this->all_locations[2]);
+	
+	// Town Center(Tavern, Road, Alley, Basement(Red Crystal))
+	Location tavern("Tavern", "Like something pulled out of a fantasy book. A pub filled with creatures of all sorts, many of which in the same red as the bandits.");
+	NPC quinn("Quinn", "The tavern keeper. Currently chatting away with patrons and serving beverages at the bar.");
+	// Add dialogue for Quinn
+	tavern.add_npc(quinn);
+	Item flyer("Bounty", "A single bounty is posted on the wall, from a glance the image looks quite familiar.", 0, 500, false);
+	tavern.add_item(flyer);
+	tavern.add_item(med_mana);	
+	this->all_locations.push_back(tavern);
+
+	Location alley_north("Horizont_alley", "Standing just outside the tavern. To the North you can see the tree tops of the forrest towering over the city walls.");
+	NPC bandit1("Guard", "An orc covered in mail and a vast array of weapons. Not exactly the type of guard you would expect to see if this were a video game.");
+	bandit1.messageAdder("What do you want?");
+	bandit1.messageAdder("If you are here to complain about the guard down the streen you can take it up with City Hall.");
+	bandit1.messageAdder("Look, he's played too many of those rotten human games. I've asked him to stop with the quotes but he doesn't listen to me.");
+	bandit1.messageAdder("That's enough of that. I ask that you please leave me to my work and only bother me if you see that elf running around.");
+
 
 	// Magical Tower(Observatory(Blue Crystal), Library, Alchemy Room, Hall)
 	 
 
-
-	Item lrg_mana("Large_mana_potion", "A large bulbous glass bottle of blue liquid", 100, .5, false);
-	Item chest1("Chest", "A fairly large chest that looks like it may hold some fortune", 0, 500, false);
-	chest1.add_item(lrg_mana);
-	Item coffee("Coffee", "Cup of coffee, sill steaming.", 100, 200, true);
-	NPC steve("Steve", "A tall lanky man.");
-        steve.messageAdder("Hello, my name is Steve.");
-        steve.messageAdder("How my I help you today.");
-	steve.messageAdder("Just a third thing to say.");
-	Location library("Library", "A place of studying");
-        this->all_locations.push_back(library);
-        this->all_locations[0].add_item(coffee);
-	this->all_locations[0].add_item(chest1);
-        this->all_locations[0].add_npc(steve);
-	Location observatory("Observatory", "A place to keep an eye on the heavens.");
-        this->all_locations.push_back(observatory);
-        this->all_locations[0].add_location("West", this->all_locations[1]);
-	this->all_locations[1].add_location("East", this->all_locations[0]);
-	//this->current_location.push_back(&this->all_locations[0]);
 }
 
 std::map < std::string, std::function<void(std::vector<std::string>)>>& Game::setup_commands(){
@@ -55,9 +102,9 @@ std::map < std::string, std::function<void(std::vector<std::string>)>>& Game::se
             {"?", [this](std::vector<std::string> args) { this->show_help(args); }},
             {"help", [this](std::vector<std::string> args) { this->show_help(args); }},
 	    {"show_help", [this](std::vector<std::string> args) { this->show_help(args); }},
-	    {"speak_with", [this](std::vector<std::string> args) { this->talk(args); }},
-            {"talk", [this](std::vector<std::string> args) { this->talk(args); }},
-            {"speak", [this](std::vector<std::string> args) { this->talk(args); }},
+	    {"speak_with", [this](std::vector<std::string> args) { this->meet(args); }},
+            {"talk", [this](std::vector<std::string> args) { this->meet(args); }},
+            {"speak", [this](std::vector<std::string> args) { this->meet(args); }},
 	    {"meet", [this](std::vector<std::string> args) { this->meet(args); }},
 	    {"take", [this](std::vector<std::string> args) { this->take(args); }},
 	    {"grab", [this](std::vector<std::string> args) { this->take(args); }},
@@ -123,12 +170,12 @@ void Game::play(){
 			}
 		}
 		if(this->user_commands.count(command) > 0){
-			std::string cave = "Cave";
+			std::string cave = "Small_cave";
 			if(this->current_location[0]->getName() == cave){
 				this->cave_actions += 1;
 			}
 			this->user_commands[command](tokens);
-			if(this->cave_actions > 2 && this->bandit_alive == true){
+			if(this->cave_actions > 3 && this->bandit_alive == true){
                 		quit({""});
         		}
 		}
@@ -147,8 +194,9 @@ void Game::show_help(std::vector<std::string> target){
 		std::cout << "  - " << key.first << std::endl;
 	}
 }
+
 //Checks if target is in the room and talks to them if able
-void Game::talk(std::vector<std::string> target){
+void Game::meet(std::vector<std::string> target){
 	auto& npc_list = this->current_location[0]->get_npc();
 	for(int i = 0; i < target.size(); ++i){
 		for(int j = 0; j < npc_list.size(); ++j){
@@ -159,21 +207,6 @@ void Game::talk(std::vector<std::string> target){
 		}
 	}
 	
-	std::cout << "That NPC does not appear to be in this location." << std::endl;
-}
-
-//Will check if a NPC is in the room and give description if they are
-void Game::meet(std::vector<std::string> target){
-	auto& npc_list = this->current_location[0]->get_npc();
-        for(int i = 0; i < target.size(); ++i){
-                for(int j = 0; j < npc_list.size(); ++j){
-                        if(target[i] == npc_list[j].getName()){
-                                std::cout << npc_list[j] << std::endl;
-                                return;
-                        }
-                }
-        }
-
 	std::cout << "That NPC does not appear to be in this location." << std::endl;
 }
 
@@ -228,11 +261,11 @@ void Game::go(std::vector<std::string> target){
 
 //shows all the items in the players inventory and carry weight
 void Game::show_items(std::vector<std::string> target){
+	std::cout << "You are carrying the following items:" << std::endl;
 	for(int i = 0; i < this->player_items.size(); ++i){
-		std::cout << "You are carrying the following items:" << std::endl << \
-		" - " << this->player_items[i] << std::endl << \
-		"Total inventory weight: " << this->player_weight << std::endl;
+		std::cout << " - " << this->player_items[i] << std::endl;
 	}
+	std::cout << "Total inventory weight: " << this->player_weight << std::endl;
 }
 
 // Prints location ostream with some additional info
@@ -242,8 +275,12 @@ void Game::look(std::vector<std::string> target){
 
 //Prints failure message and quits the game
 void Game::quit(std::vector<std::string> target){
-	if(this->cave_actions == 3){
-		// Different fail message
+	if(this->cave_actions > 2 && this->bandit_alive == true && this->current_location[0] == &this->all_locations[4]){
+		std::cout << RED << "While exploring this unknown world, looking for mana, " << \
+			"you unfortunately came accross the Leader of the bandits, Sirref. " << \
+			"Even though he gave you 3 chances to leave the cave, you did not " << \
+			"do so in a timely manner and got killed by his crew. Maybe there " << \
+			"was a weapon hidden somewhere you could've used." << RESET << std::endl;
 	}
 	else{
 		std::cout << RED << "You failed to find enough mana to bring to the Elf. " << \
@@ -271,6 +308,7 @@ void Game::open_chest(std::vector<std::string> target){
 						for(int k = item_list[j].get_items().size() - 1; k > -1; --k){
 							this->player_items.push_back(item_list[j].get_items()[k]);
 							std::cout << "  - " << item_list[j].get_items()[k].getName() << std::endl;
+							this->player_weight += item_list[j].get_items()[k].getWeight();
 							item_list[j].remove_item(k);
 						}
 						return;
