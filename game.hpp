@@ -24,8 +24,10 @@ class Game{
 		std::map < std::string, std::function<void(std::vector<std::string>)>> user_commands;
 		std::vector<Item> player_items;
 		int player_weight;
-		std::vector<Location> all_locations;
-		std::vector<Location*> current_location;
+		std::vector<Location> town_locations;
+		std::vector<Location> tower_locations;
+		std::vector<Location> outer_locations;
+		Location* current_location;
 		int elf_mana;
 		bool game_running;
 		bool bandit_alive;
@@ -43,8 +45,6 @@ class Game{
 		void play();
 
 		void show_help(std::vector<std::string> target);
-
-		void talk(std::vector<std::string> target);
 
 		void meet(std::vector<std::string> target);
 

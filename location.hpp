@@ -50,7 +50,7 @@ class Location{
 				os << "There are no items in this location." << std::endl;
 			}
 			std::cout << std::endl;
-
+			
                         // If there are any neighbors, prints there direction and name
                         if(obj.location_neighbors.size() > 0){
                                 os << "You can go in the following Directions:" << std::endl;
@@ -75,7 +75,7 @@ class Location{
 
                 void setDescription(std::string description);
 
-		std::map<std::string, std::reference_wrapper<Location>>& get_locations();
+		std::map<std::string, std::reference_wrapper<Location>> get_locations();
 
 		void add_location(std::string direction,Location& location);
 

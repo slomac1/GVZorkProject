@@ -6,8 +6,10 @@ Game::Game(){
 	create_world();
 	this->player_items;
 	this->player_weight = 0;
-	this->all_locations;
-	this->current_location.push_back(random_location());
+	this->town_locations;
+	this->tower_locations;
+	this->outer_locations;
+	this->current_location = random_location();
 	this->elf_mana = 0;
 	this->game_running = true;
 	this->bandit_alive = true;
@@ -29,20 +31,20 @@ void Game::create_world(){
 	Location start("Grand Ravines Park", "Woods behind GV campus.");
 	NPC elf("Elf", "it's just an elf.");
 	start.add_npc(elf);	
-	this->all_locations.push_back(start);
+	this->outer_locations.push_back(start);
 
 	// Outside City Walls(Brambling Woods(Green Crystal), Rivers Edge, Small Cave, Log Cabin)
 	Location woods("Woods", "Dark place, tall thick trees that block out the sun.");
 	woods.add_item(small_mana);
 	woods.add_item(white_crystal);
-	this->all_locations.push_back(woods);
+	this->outer_locations.push_back(woods);
 	
 	Location river("River bank", "The West bank of a river that seemingly cuts the thick forrest in half. It goes as far as the eye can see.");
 	Item jug("Water_jug", "A small jug, meant to carry water. Seems to be intact.", 0, 1, true);
 	Item iron_key("Iron_key", "An old iron key, someone must've been trying to hide it.", 0, .5, false);
 	jug.add_item(iron_key);
 	river.add_item(jug);
-	this->all_locations.push_back(river);
+	this->outer_locations.push_back(river);
 
 	Location cabin("Abandoned cabin", "What was once a nice coozy home is now tattered. Filled with rotten wood and rodents.");
 	Item old_chest("Chest", "A chest that has been sitting around as long as the house is, the fact it still requires a key is remarkable.", 0, 500, false);
@@ -50,7 +52,7 @@ void Game::create_world(){
 	old_chest.add_item(blue_crystal);
 	old_chest.add_item(red_crystal);
 	cabin.add_item(old_chest);
-	this->all_locations.push_back(cabin);
+	this->outer_locations.push_back(cabin);
 
 	Location cave("Small_cave", "A small cave sitting to the north of the woods exit by the river. A faint glow comes from within.");
 	NPC bandit_leader("Sirref", "A very large orc, covered in armor and stolen goods from head to toe.");
@@ -64,17 +66,14 @@ void Game::create_world(){
 	iron_chest.add_item(lrg_mana);
 	iron_chest.add_item(teleportation_book);
 	cave.add_item(iron_chest);
-	this->all_locations.push_back(cave);
+	this->outer_locations.push_back(cave);
 	
-	this->all_locations[1].add_location("East", this->all_locations[2]);
-	this->all_locations[2].add_location("West", this->all_locations[1]);
-	this->all_locations[2].add_location("South", this->all_locations[3]);
-	this->all_locations[2].add_location("North", this->all_locations[4]);
-	this->all_locations[3].add_location("West", this->all_locations[2]);
-	this->all_locations[4].add_location("South", this->all_locations[2]);
-	for(auto location : this->all_locations){
-		std::cout << sizeof(location) << std::endl;
-	}
+	this->outer_locations[1].add_location("East", this->outer_locations[2]);
+	this->outer_locations[2].add_location("West", this->outer_locations[1]);
+	this->outer_locations[2].add_location("South", this->outer_locations[3]);
+	this->outer_locations[2].add_location("North", this->outer_locations[4]);
+	this->outer_locations[3].add_location("North", this->outer_locations[2]);
+	this->outer_locations[4].add_location("South", this->outer_locations[2]);
 	
 	// Town Center(Tavern, Road, Alley, Basement(Red Crystal))
 	Location tavern("Quinn's Tavern", "Like something pulled out of a fantasy book. A tavern filled with creatures of all sorts, many of which in the same red as the bandits from earlier.");
@@ -90,7 +89,7 @@ void Game::create_world(){
 	Item flyer("Bounty", "A single bounty is posted on the wall, from a glance the image looks quite familiar.", 0, 500, false);
 	tavern.add_item(flyer);
 	tavern.add_item(med_mana);	
-	this->all_locations.push_back(tavern);
+	this->town_locations.push_back(tavern);
 	
 	Location alley_north("Horizont Alley", "You are just outside the tavern on a busy city street. To the North you can see the tree tops of the forrest towering over the city walls.");
 	NPC bandit1("Guard", "An orc covered in red mail and a vast array of weapons. Not exactly the type of guard you would expect to see compared to what you've seen in games.");
@@ -103,8 +102,8 @@ void Game::create_world(){
 	barrel.add_item(small_mana);
 	barrel.add_item(small_mana);
 	alley_north.add_item(barrel);
-	this->all_locations.push_back(alley_north);
-	
+	this->town_locations.push_back(alley_north);
+
 	Location alley_south("Vertic Alley", "You are standing in what appears to be a housing district. To the South you can see a tall tower with a giant telescope sticking out the top.");
 	NPC bandit2("Guard", "An orc covered in red leather armor. The local citizens seem to be trying to ignore, despite his obvious attempts to draw attention to himself.");
 	bandit2.messageAdder("It's-a-YOUU, Citizen!");
@@ -117,7 +116,7 @@ void Game::create_world(){
 	bandit2.messageAdder("Thanks for taking the time to listen, most people just walk away after the first one. Please take these as a gift.");
 	bandit2.messageAdder("Have a good day citizen and always remember, the truth lies within the cake.");
 	alley_south.add_npc(bandit2);
-	this->all_locations.push_back(alley_south);
+	this->town_locations.push_back(alley_south);
 	
 	Location basement("Basement", "With the only source of light coming from the door leading outside, \
 			you find it difficult to manuever around. Even in the faint light though you can \
@@ -127,17 +126,14 @@ void Game::create_world(){
 	basement.add_item(book_of_mana);
 	basement.add_item(white_crystal);
 	basement.add_item(med_mana);
-	this->all_locations.push_back(basement);
-	
-	this->all_locations[5].add_location("East", this->all_locations[6]);
-	this->all_locations[6].add_location("West", this->all_locations[5]);
-	this->all_locations[6].add_location("South", this->all_locations[7]);
-	this->all_locations[7].add_location("North", this->all_locations[6]);
-	this->all_locations[7].add_location("West", this->all_locations[8]);
-	this->all_locations[8].add_location("East", this->all_locations[7]);
-	for(auto location : this->all_locations){
-                std::cout << sizeof(location) << std::endl;
-        }
+	this->town_locations.push_back(basement);
+
+	this->town_locations[0].add_location("East", this->town_locations[1]);
+	this->town_locations[1].add_location("West", this->town_locations[0]);
+	this->town_locations[1].add_location("South", this->town_locations[2]);
+	this->town_locations[2].add_location("North", this->town_locations[1]);
+	this->town_locations[2].add_location("West", this->town_locations[3]);
+	this->town_locations[3].add_location("East", this->town_locations[2]);
 	
 	// Magical Tower(Observatory(Blue Crystal), Library, Alchemy Room, Hall)
  	Location observatory("Observatory", " Stuff here");
@@ -145,7 +141,7 @@ void Game::create_world(){
 	observatory.add_npc(blue_wizard);
 	observatory.add_item(med_mana);
 	observatory.add_item(white_crystal);
-	this->all_locations.push_back(observatory);
+	this->tower_locations.push_back(observatory);
 
 	Location library("Library", "desc");
 	Item diamond_chest("Chest", "desc", 0, 500, false);
@@ -155,7 +151,7 @@ void Game::create_world(){
 	Item book_of_crystals("Book of Crystals", "desc", 0, 500, false);
 	library.add_item(diamond_chest);
 	library.add_item(book_of_crystals);
-	this->all_locations.push_back(library);
+	this->tower_locations.push_back(library);
 
 	Location alchemy_room("Alchemy Room", "desc");
 	NPC green_wizard("Green_wizzard", "desc");
@@ -165,7 +161,7 @@ void Game::create_world(){
 	gold_chest.add_item(lrg_mana);
 	alchemy_room.add_item(grenade);
 	alchemy_room.add_item(gold_chest);
-	this->all_locations.push_back(alchemy_room);
+	this->tower_locations.push_back(alchemy_room);
 
 	Location great_hall("Great Hall", "desc.");
 	NPC purple_wizard("Purple_wizard", "desc");
@@ -174,21 +170,16 @@ void Game::create_world(){
 	great_hall.add_item(gold_key);
 	great_hall.add_item(small_mana);
 	great_hall.add_item(small_mana);
-	this->all_locations.push_back(great_hall);
+	this->tower_locations.push_back(great_hall);
 
-	this->all_locations[9].add_location("East", this->all_locations[10]);
-        this->all_locations[9].add_location("South", this->all_locations[12]);
-        this->all_locations[10].add_location("West", this->all_locations[9]);
-        this->all_locations[10].add_location("South", this->all_locations[11]);
-        this->all_locations[11].add_location("West", this->all_locations[12]);
-        this->all_locations[11].add_location("North", this->all_locations[10]);
-	this->all_locations[12].add_location("East", this->all_locations[11]);
-        this->all_locations[12].add_location("North", this->all_locations[9]);
-        for(auto location : this->all_locations){
-                std::cout << sizeof(location) << std::endl;
-        }
-	
-
+	this->tower_locations[0].add_location("East", this->tower_locations[1]);
+        this->tower_locations[0].add_location("South", this->tower_locations[3]);
+        this->tower_locations[1].add_location("West", this->tower_locations[0]);
+        this->tower_locations[1].add_location("South", this->tower_locations[3]);
+        this->tower_locations[2].add_location("West", this->tower_locations[3]);
+        this->tower_locations[2].add_location("North", this->tower_locations[2]);
+	this->tower_locations[3].add_location("East", this->tower_locations[1]);
+        this->tower_locations[3].add_location("North", this->tower_locations[0]);
 }
 
 std::map < std::string, std::function<void(std::vector<std::string>)>>& Game::setup_commands(){
@@ -228,7 +219,7 @@ std::map < std::string, std::function<void(std::vector<std::string>)>>& Game::se
 
 //Selects a random location from all the options and returns it
 Location* Game::random_location(){
-	Location* location = &this->all_locations[1];
+	Location* location = &this->town_locations[1];
 	//[rand() % this->all_locations.size()];
 	return location;
 }
@@ -267,7 +258,7 @@ void Game::play(){
 		}
 		if(this->user_commands.count(command) > 0){
 			std::string cave = "Small_cave";
-			if(this->current_location[0]->getName() == cave){
+			if(this->current_location->getName() == cave){
 				this->cave_actions += 1;
 			}
 			this->user_commands[command](tokens);
@@ -293,7 +284,7 @@ void Game::show_help(std::vector<std::string> target){
 
 //Checks if target is in the room and talks to them if able
 void Game::meet(std::vector<std::string> target){
-	auto& npc_list = this->current_location[0]->get_npc();
+	auto& npc_list = this->current_location->get_npc();
 	for(int i = 0; i < target.size(); ++i){
 		for(int j = 0; j < npc_list.size(); ++j){
 			if(target[i] == npc_list[j].getName()){
@@ -308,7 +299,7 @@ void Game::meet(std::vector<std::string> target){
 
 //If target item is in the room it will take item from room location and put into player inventory
 void Game::take(std::vector<std::string> target){
-	auto& item_list = this->current_location[0]->get_items();
+	auto& item_list = this->current_location->get_items();
 	for(int i = 0; i < target.size(); ++i){
 		for(int j = 0; j < item_list.size(); ++j){
 			if(target[i] == item_list[j].getName()){
@@ -317,7 +308,7 @@ void Game::take(std::vector<std::string> target){
 					return;
 				}
 				this->player_items.push_back(item_list[j]);
-				this->current_location[0]->remove_item(j);
+				this->current_location->remove_item(j);
 				this->player_weight += item_list[j].getWeight();
 				return;
 			}
@@ -333,7 +324,7 @@ void Game::give(std::vector<std::string> target){
 		for(int j = 0; j < this->player_items.size(); ++j){
 			if(target[i] == this->player_items[j].getName()){
 				this->player_weight -= this->player_items[j].getWeight();
-				this->current_location[0]->add_item(this->player_items[j]);
+				this->current_location->add_item(this->player_items[j]);
 				this->player_items.erase(this->player_items.begin() + j);
 			}
 		}
@@ -342,14 +333,14 @@ void Game::give(std::vector<std::string> target){
 
 //Sets the current location visited status to true and moves to target location if able and player weight not over 30 lbs
 void Game::go(std::vector<std::string> target){
-	this->current_location[0]->set_visited();
+	this->current_location->set_visited();
 	if(this->player_weight > 30){
 		std::cout << "You are carrying too much weight and are unable to move." << std::endl;
 		return;
 	}
 	for(int i = 0; i < target.size(); ++i){
-		if(this->current_location[0]->get_locations().count(target[i])){
-			this->current_location[0] = &this->current_location[0]->get_locations().at(target[i]).get();
+		if(this->current_location->get_locations().count(target[i])){
+			this->current_location = &this->current_location->get_locations().at(target[i]).get();
                 	return;
 	 	}		
         }	
@@ -366,12 +357,12 @@ void Game::show_items(std::vector<std::string> target){
 
 // Prints location ostream with some additional info
 void Game::look(std::vector<std::string> target){
-	std::cout << *this->current_location[0];
+	std::cout << *this->current_location;
 }
 
 //Prints failure message and quits the game
 void Game::quit(std::vector<std::string> target){
-	if(this->cave_actions > 2 && this->bandit_alive == true && this->current_location[0] == &this->all_locations[4]){
+	if(this->cave_actions > 2 && this->bandit_alive == true && this->current_location == &this->outer_locations[3]){
 		std::cout << RED << "While exploring this unknown world, looking for mana, " << \
 			"you unfortunately came accross the Leader of the bandits, Sirref. " << \
 			"Even though he gave you 3 chances to leave the cave, you did not " << \
@@ -390,7 +381,7 @@ void Game::quit(std::vector<std::string> target){
 //First additional command. Open chest
 void Game::open_chest(std::vector<std::string> target){
 	std::string goal = "Chest";
-	auto& item_list = this->current_location[0]->get_items();
+	auto& item_list = this->current_location->get_items();
 	for(int i = 0; i < target.size(); ++i){
 		for(int j = 0; j < item_list.size(); ++j){
 			if(target[i + 1] == item_list[j].getName()){
