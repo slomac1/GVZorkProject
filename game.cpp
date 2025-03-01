@@ -20,10 +20,10 @@ void Game::create_world(){
 	Item small_mana ("Small_mana_potion", "A small bottle filled with swirling blue liquid.", 50, 1, false);
 	Item med_mana ("Medium_mana_potion", "A bottle filled with swirling blue liquid.", 100, 1, false);
 	Item lrg_mana ("Large_mana_potion", "A small bottle filled with swirling blue liquid.", 250, 1, false);
-        Item white_crystal("White_crystal", "A jagged white crystal, it is emananating a magical glow.", 0, 1, true);
-        Item green_crystal("Green_crystal", "A jagged green crystal, it is emananating a magical glow.", 0, 1, true);
-        Item blue_crystal("Blue_crystal", "A jagged blue crystal, it is emananating a magical glow.", 0, 1, true);
-        Item red_crystal("Red_crystal", "A jagged red crystal, it is emananating a magical glow.", 0, 1, true);
+	Item white_crystal("White_crystal", "A jagged white crystal, it is emananating a magical glow.", 0, 1, true);
+	Item green_crystal("Green_crystal", "A jagged green crystal, it is emananating a magical glow.", 0, 1, true);
+	Item blue_crystal("Blue_crystal", "A jagged blue crystal, it is emananating a magical glow.", 0, 1, true);
+	Item red_crystal("Red_crystal", "A jagged red crystal, it is emananating a magical glow.", 0, 1, true);
 	
 	// Woods(story start, White Crystal)
 	Location start("Grand Ravines Park", "Woods behind GV campus.");
@@ -36,10 +36,10 @@ void Game::create_world(){
 	woods.add_item(small_mana);
 	woods.add_item(white_crystal);
 	this->all_locations.push_back(woods);
-
+	
 	Location river("River bank", "The West bank of a river that seemingly cuts the thick forrest in half. It goes as far as the eye can see.");
 	Item jug("Water_jug", "A small jug, meant to carry water. Seems to be intact.", 0, 1, true);
-       	Item iron_key("Iron_key", "An old iron key, someone must've been trying to hide it.", 0, .5, false);
+	Item iron_key("Iron_key", "An old iron key, someone must've been trying to hide it.", 0, .5, false);
 	jug.add_item(iron_key);
 	river.add_item(jug);
 	this->all_locations.push_back(river);
@@ -70,29 +70,124 @@ void Game::create_world(){
 	this->all_locations[2].add_location("West", this->all_locations[1]);
 	this->all_locations[2].add_location("South", this->all_locations[3]);
 	this->all_locations[2].add_location("North", this->all_locations[4]);
-	this->all_locations[3].add_location("North", this->all_locations[2]);
+	this->all_locations[3].add_location("West", this->all_locations[2]);
 	this->all_locations[4].add_location("South", this->all_locations[2]);
+	for(auto location : this->all_locations){
+		std::cout << sizeof(location) << std::endl;
+	}
 	
 	// Town Center(Tavern, Road, Alley, Basement(Red Crystal))
-	Location tavern("Tavern", "Like something pulled out of a fantasy book. A pub filled with creatures of all sorts, many of which in the same red as the bandits.");
+	Location tavern("Quinn's Tavern", "Like something pulled out of a fantasy book. A tavern filled with creatures of all sorts, many of which in the same red as the bandits from earlier.");
 	NPC quinn("Quinn", "The tavern keeper. Currently chatting away with patrons and serving beverages at the bar.");
-	// Add dialogue for Quinn
+	quinn.messageAdder("Good evenings traveler, is there anything I can get for you?");
+	quinn.messageAdder("Ah, so you're not from around these parts. A couple pieces of advice for you.");
+	quinn.messageAdder("First, this town isn't exactly the safest of places. It is currently being ran by the Cardinal Bandits.");
+	quinn.messageAdder("Yes, I know. Not the most creative of folks they are. But be careful trusting anyone that is wearing red, even the guards.");
+	quinn.messageAdder("Second and most important. If you find yourself outside the city walls be wary of the cave by the river.");
+	quinn.messageAdder("Rumor is that that is where the Crimson Bandits leader runs this whole operation. And he isn't known for being understanding.");
+	quinn.messageAdder("If you can remember those two things then you should be just fine during your time here.");
 	tavern.add_npc(quinn);
 	Item flyer("Bounty", "A single bounty is posted on the wall, from a glance the image looks quite familiar.", 0, 500, false);
 	tavern.add_item(flyer);
 	tavern.add_item(med_mana);	
 	this->all_locations.push_back(tavern);
-
-	Location alley_north("Horizont_alley", "Standing just outside the tavern. To the North you can see the tree tops of the forrest towering over the city walls.");
-	NPC bandit1("Guard", "An orc covered in mail and a vast array of weapons. Not exactly the type of guard you would expect to see if this were a video game.");
+	
+	Location alley_north("Horizont Alley", "You are just outside the tavern on a busy city street. To the North you can see the tree tops of the forrest towering over the city walls.");
+	NPC bandit1("Guard", "An orc covered in red mail and a vast array of weapons. Not exactly the type of guard you would expect to see compared to what you've seen in games.");
 	bandit1.messageAdder("What do you want?");
 	bandit1.messageAdder("If you are here to complain about the guard down the streen you can take it up with City Hall.");
 	bandit1.messageAdder("Look, he's played too many of those rotten human games. I've asked him to stop with the quotes but he doesn't listen to me.");
 	bandit1.messageAdder("That's enough of that. I ask that you please leave me to my work and only bother me if you see that elf running around.");
-
-
+	alley_north.add_npc(bandit1);
+	Item barrel("Barrel", "Wooden barrel sitting off to the side of the pub. Looks pretty beat up, but a couple glints catch your eye from within.", 0, 500, true);
+	barrel.add_item(small_mana);
+	barrel.add_item(small_mana);
+	alley_north.add_item(barrel);
+	this->all_locations.push_back(alley_north);
+	
+	Location alley_south("Vertic Alley", "You are standing in what appears to be a housing district. To the South you can see a tall tower with a giant telescope sticking out the top.");
+	NPC bandit2("Guard", "An orc covered in red leather armor. The local citizens seem to be trying to ignore, despite his obvious attempts to draw attention to himself.");
+	bandit2.messageAdder("It's-a-YOUU, Citizen!");
+	bandit2.messageAdder("If you have some time, would you mind staying for a short amount of time and lending me your ear?");
+	bandit2.messageAdder("You know, I used to be a citizen like yourself. But then I got fired from Queen Burger.");
+	bandit2.messageAdder("Crazy right? Something about complaints due to my silly phrases while taking orders.");
+	bandit2.messageAdder("The numbers Jason, what does a #5 even mean? Or there was..");
+	bandit2.messageAdder("What are you having? How are you paying? Oh, and my personal favorite..");
+	bandit2.messageAdder("My name is Leeroy, and this is my favorite food in the town! Those were some fun times.");
+	bandit2.messageAdder("Thanks for taking the time to listen, most people just walk away after the first one. Please take these as a gift.");
+	bandit2.messageAdder("Have a good day citizen and always remember, the truth lies within the cake.");
+	alley_south.add_npc(bandit2);
+	this->all_locations.push_back(alley_south);
+	
+	Location basement("Basement", "With the only source of light coming from the door leading outside, \
+			you find it difficult to manuever around. Even in the faint light though you can \
+			see the thick layers of dust coating every service and random things stacked floor to cieling everywhere.");
+	Item book_of_mana("Book of mana", "In a stack of books accross the room. You see one sticking out in \
+			the middle, it's gold lettering almost shining. Upon closer look you see that it is the only one with no dust covering it.", 0, 500, false);
+	basement.add_item(book_of_mana);
+	basement.add_item(white_crystal);
+	basement.add_item(med_mana);
+	this->all_locations.push_back(basement);
+	
+	this->all_locations[5].add_location("East", this->all_locations[6]);
+	this->all_locations[6].add_location("West", this->all_locations[5]);
+	this->all_locations[6].add_location("South", this->all_locations[7]);
+	this->all_locations[7].add_location("North", this->all_locations[6]);
+	this->all_locations[7].add_location("West", this->all_locations[8]);
+	this->all_locations[8].add_location("East", this->all_locations[7]);
+	for(auto location : this->all_locations){
+                std::cout << sizeof(location) << std::endl;
+        }
+	
 	// Magical Tower(Observatory(Blue Crystal), Library, Alchemy Room, Hall)
-	 
+ 	Location observatory("Observatory", " Stuff here");
+	NPC blue_wizard("Blue_wizard", "desc.");
+	observatory.add_npc(blue_wizard);
+	observatory.add_item(med_mana);
+	observatory.add_item(white_crystal);
+	this->all_locations.push_back(observatory);
+
+	Location library("Library", "desc");
+	Item diamond_chest("Chest", "desc", 0, 500, false);
+	diamond_chest.add_item(blue_crystal);
+	diamond_chest.add_item(red_crystal);
+	diamond_chest.add_item(green_crystal);
+	Item book_of_crystals("Book of Crystals", "desc", 0, 500, false);
+	library.add_item(diamond_chest);
+	library.add_item(book_of_crystals);
+	this->all_locations.push_back(library);
+
+	Location alchemy_room("Alchemy Room", "desc");
+	NPC green_wizard("Green_wizzard", "desc");
+	alchemy_room.add_npc(green_wizard);
+	Item grenade("Grenade", "desc.", 0, 10, true);
+	Item gold_chest("Chest", "desc.", 0, 500, false);
+	gold_chest.add_item(lrg_mana);
+	alchemy_room.add_item(grenade);
+	alchemy_room.add_item(gold_chest);
+	this->all_locations.push_back(alchemy_room);
+
+	Location great_hall("Great Hall", "desc.");
+	NPC purple_wizard("Purple_wizard", "desc");
+	great_hall.add_npc(purple_wizard);
+	Item gold_key("Gold key", "desc.", 0, 2, false);
+	great_hall.add_item(gold_key);
+	great_hall.add_item(small_mana);
+	great_hall.add_item(small_mana);
+	this->all_locations.push_back(great_hall);
+
+	this->all_locations[9].add_location("East", this->all_locations[10]);
+        this->all_locations[9].add_location("South", this->all_locations[12]);
+        this->all_locations[10].add_location("West", this->all_locations[9]);
+        this->all_locations[10].add_location("South", this->all_locations[11]);
+        this->all_locations[11].add_location("West", this->all_locations[12]);
+        this->all_locations[11].add_location("North", this->all_locations[10]);
+	this->all_locations[12].add_location("East", this->all_locations[11]);
+        this->all_locations[12].add_location("North", this->all_locations[9]);
+        for(auto location : this->all_locations){
+                std::cout << sizeof(location) << std::endl;
+        }
+	
 
 }
 
@@ -133,7 +228,8 @@ std::map < std::string, std::function<void(std::vector<std::string>)>>& Game::se
 
 //Selects a random location from all the options and returns it
 Location* Game::random_location(){
-	Location* location = &this->all_locations[rand() % this->all_locations.size()];
+	Location* location = &this->all_locations[1];
+	//[rand() % this->all_locations.size()];
 	return location;
 }
 
