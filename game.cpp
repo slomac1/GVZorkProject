@@ -29,7 +29,10 @@ void Game::create_world(){
 	
 	// Woods(story start, White Crystal)
 	Location start("Grand Ravines Park", "Woods behind GV campus.");
-	NPC elf("Elf", "it's just an elf.");
+	NPC elf("Ebony", "A elf wizard that recruited you involuntarily on this crazy journey");
+	elf.messageAdder("I still need more mana before I can stop the bandits.");
+	elf.messageAdder("Unfortunately I only had the ability to teleport you once. Though if you have an item with no mana value I may be able to teleport you using that.");
+	elf.messageAdder("I know that doesn't make the most amount of sense, but if you want to know more there is a book about it.");
 	start.add_npc(elf);	
 	this->outer_locations.push_back(start);
 
@@ -236,7 +239,7 @@ std::map < std::string, std::function<void(std::vector<std::string>)>>& Game::se
 
 //Selects a random location from all the options and returns it
 Location* Game::random_location(){
-	int x = 1;
+	int x = 0;
 	Location* location;
 	if(x == 0){
 		location = &this->outer_locations[1 + rand() % 4];
@@ -252,6 +255,9 @@ Location* Game::random_location(){
 
 //Main core loop. First describes the game. while game in progress, it continues to loop. 
 void Game::play(){
+
+	std::cout << "In order to find a subject for your next writing paper, you decided that it would be a good idea to go for a walk through Grand Ravines Park behind school. While on you walk you start to hear a lot of shouting coming from a distance, when all of a sudden you get tackled to the ground. Before yelling a hand covers your mouth as the stranger beckons you to stay quiet. He points his finger down the trail were you see a bunch of orcs, clad in red armor and brandishing weapons of all sort. Orcs aren't real you tell yourself. But as you look back to the stranger you notice his pointed ears, and long blond hair. It was an elf. Now you know you have to be dreamin. As the orcs move out of sight he helps you to your feet. 'Sorry about that, they would have attacked you if they saw you.' Still in disbelief you look at him more closely. Yup, not prosethetics, and the black cloak looks waay to authentic to be for a cosplay. As if he could read your thoughts he started speaking. 'Yes, I am an elf. My name is Ebony, and I am a wizard of Sondap. I know this is all a bit crazy, but I need your help. Those orcs are here to try and take over " << YELLOW << "Dnarg" << RESET <<", and I don't have enough mana left to push them back. I can keep them occupied, but I need you to find me more mana and bring it back to me so I can push them back. I can send you to my world, but you will have to find your own way back.' Before you could ask a question, or even utter a world, you feel and see everything around you turn to black and start to turn. Like the fabric of space was being turned inside out. When you open your eyes you realize that you are definitely not in West Michigan anymore. And with that, your adventure begins." << std::endl; 
+	std::cout << BLUE << "Type 'help' to get a list of actions you can take." << RESET << std::endl;
 	while(this->game_running == true){
 		std::string user_input;
         	std::string command;
@@ -376,8 +382,13 @@ void Game::give(std::vector<std::string> target){
 					}
 					else{
 						this->elf_mana += this->player_items[j].getMana();
+						if(this->elf_mana > 499){
+							game_won();
+						}
+						else{
+							std::cout << "Thanks for the mana, but I will still need more to defeat the bandits." << std::endl;
+						}
 					}
-
 				}
 				else{
 					std::cout << "Dropped " << this->player_items[j].getName() << " in " << this->current_location->getName() << std::endl;
@@ -441,8 +452,27 @@ void Game::quit(std::vector<std::string> target){
 	this->game_running = false;
 }
 
+void Game::game_won(){
+	std::cout << GREEN << "Congradulations! You successfully helped Ebony in fending off the Crimson Bandits from pillaging and destroying the school. You agreed to give him back all the items that you have found while exploring his world. As fun as having a keepsake would be, you understood that our world was not ready to coexist with theres and was not something that should be left to chance. So with that it was time to return to class. Though nobody will believe you, at least you found an interesting topic for your next creative paper!" << RESET << std::endl;
+	this->game_running = false;
+	return;
+}
+
 //First additional command. Open chest
 void Game::open_chest(std::vector<std::string> target){
+	bool gold = false;
+	bool iron = false;
+	std::string gold_str = "Gold_key";
+	std::string iron_str = "Iron_key";
+	for(int i = 0; i < this->player_items.size(); ++i){
+		if(this->player_items[i].getName() == gold_str){
+			gold = true;
+		}
+		else if(this->player_items[i].getName() == iron_str){
+			iron = true;
+		}
+	}
+	
 	std::string goal = "Chest";
 	auto& item_list = this->current_location->get_items();
 	for(int i = 0; i < target.size(); ++i){
@@ -454,14 +484,28 @@ void Game::open_chest(std::vector<std::string> target){
 						return;
 					}
 					else{
-						std::cout << "You opened the chest and found the following items:" << std::endl;
-						for(int k = item_list[j].get_items().size() - 1; k > -1; --k){
-							this->player_items.push_back(item_list[j].get_items()[k]);
-							std::cout << "  - " << item_list[j].get_items()[k].getName() << std::endl;
-							this->player_weight += item_list[j].get_items()[k].getWeight();
-							item_list[j].remove_item(k);
+						if(this->current_location == &this->outer_locations[4] && this->bandit_alive == true){
+							std::cout << "There is not a clear path to the chest with the bandits in the room." << std::endl;
+							return;
 						}
-						return;
+						else if(this->current_location == &this->outer_locations[3] && iron == false){
+							std::cout << "Chest is locked, maybe there is a key somewhere" << std::endl;
+							return;
+						}
+						else if(this->current_location == &this->tower_locations[2] && gold == false){
+                                                        std::cout << "Chest is locked, maybe there is a key somewhere" << std::endl;
+							return;
+                                                }
+						else{
+							std::cout << "You opened the chest and found the following items:" << std::endl;
+							for(int k = item_list[j].get_items().size() - 1; k > -1; --k){
+								this->player_items.push_back(item_list[j].get_items()[k]);
+								std::cout << "  - " << item_list[j].get_items()[k].getName() << std::endl;
+								this->player_weight += item_list[j].get_items()[k].getWeight();
+								item_list[j].remove_item(k);
+							}
+							return;
+						}
 					}
 				}
 				else{
@@ -491,30 +535,44 @@ void Game::break_item(std::vector<std::string> target){
 					return;
 				}
 				else if(target[i] == white){	
+					std::cout << "As the crystal breaks you feel the space around" << \
+					      " you start to bend, and the next moment you are" << \
+					      " somewhere else." << std::endl;
 					this->current_location = &this->outer_locations[0];
 					this->player_weight -= this->player_items[j].getWeight();
 					this->player_items.erase(this->player_items.begin() + j);
 					return;
 				}
 				else if(target[i] == red){
+					std::cout << "As the crystal breaks you feel the space around" << \
+                                              " you start to bend, and the next moment you are" << \
+                                              " somewhere else." << std::endl;
 					this->current_location = &this->town_locations[3];
 					this->player_weight -= this->player_items[j].getWeight();
 					this->player_items.erase(this->player_items.begin() + j);
 					return;
 				}
 				else if(target[i] == blue){
+					std::cout << "As the crystal breaks you feel the space around" << \
+                                              " you start to bend, and the next moment you are" << \
+                                              " somewhere else." << std::endl;
                         		this->current_location = &this->tower_locations[0];
 					this->player_weight -= this->player_items[j].getWeight();
 					this->player_items.erase(this->player_items.begin() + j);
                 			return;
 				}
 				else if(target[i] == green){
+					std::cout << "As the crystal breaks you feel the space around" << \
+                                              " you start to bend, and the next moment you are" << \
+                                              " somewhere else." << std::endl;
           		        	this->current_location = &this->outer_locations[1];
 					this->player_weight -= this->player_items[j].getWeight();
 					this->player_items.erase(this->player_items.begin() + j);
                 			return;
 				}
 				else if(target[i] == jug){
+					std::cout << "As the jug shatter to pieces an iron" << \
+					       " key falls out of it." << std::endl;
                                         this->player_items.push_back(this->player_items[j].get_items()[0]);
 					this->player_weight -= this->player_items[j].getWeight();
                                         this->player_items.erase(this->player_items.begin() + j);
@@ -577,6 +635,9 @@ void Game::teleport(std::vector<std::string> target){
 	std::string grand = "Dnarg";
 	if(target[1] == state && target[2] == valley && target[3] == grand){
 		this->current_location = &this->outer_locations[0];
+		std::cout << "As the last word leaves your mouth you feel" << \
+		       " the space around you start to bend, and the next " << \
+		       "moment you are somewhere else." << std::endl;
 	}
 }
 
